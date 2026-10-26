@@ -137,7 +137,64 @@ def test_registro_hashes():
     file21 = RAIZ / "results" / "simulacion" / "EXP-021_resultados_calibracion_gamma.csv"
     assert sha256_file(file21) == row21["hash_salida"], "Hash de salida EXP-021 no coincide"
 
-    print("  [OK] Registro de experimentos: hashes criptográficos SHA-256 contrastados con éxito (EXP-018..EXP-021).")
+    # Hash EXP-022 salida
+    row22 = reg[reg["id"] == "EXP-022"].iloc[0]
+    file22 = RAIZ / "results" / "simulacion" / "EXP-022_resultados_seleccion.csv"
+    assert sha256_file(file22) == row22["hash_salida"], "Hash de salida EXP-022 no coincide"
+
+    # Hash EXP-023 salida
+    row23 = reg[reg["id"] == "EXP-023"].iloc[0]
+    file23 = RAIZ / "results" / "simulacion" / "EXP-023_sensibilidad_estabilidad.csv"
+    assert sha256_file(file23) == row23["hash_salida"], "Hash de salida EXP-023 no coincide"
+
+    # Hash EXP-024 salida
+    row24 = reg[reg["id"] == "EXP-024"].iloc[0]
+    file24 = RAIZ / "results" / "simulacion" / "EXP-024_resultados_replicacion.csv"
+    assert sha256_file(file24) == row24["hash_salida"], "Hash de salida EXP-024 no coincide"
+
+    print("  [OK] Registro de experimentos: hashes criptográficos SHA-256 contrastados con éxito (EXP-018..EXP-024).")
+
+def test_exp022():
+    csv_path = RAIZ / "results" / "simulacion" / "EXP-022_resultados_seleccion.csv"
+    assert csv_path.exists(), f"No se encuentra {csv_path}"
+    df = pd.read_csv(csv_path)
+    assert len(df) == 480, f"EXP-022 debe tener 480 filas, tiene {len(df)}"
+    
+    n15_ebic50 = df[(df["n"] == 15) & (df["metodo"] == "EBIC_g050")]
+    assert (n15_ebic50["red_vacia"] == 1).all(), "EBIC 0.50 no colapsó al 100% en n=15"
+    n15_stars = df[(df["n"] == 15) & (df["metodo"] == "StARS_b005")]
+    assert (n15_stars["red_vacia"] == 1).all(), "StARS no colapsó al 100% en n=15"
+    
+    orac_f1 = df[df["metodo"] == "Oraculo_F1max"]["F1"].mean()
+    assert orac_f1 > 0.50, f"Oráculo F1 ({orac_f1}) menor a 0.50"
+    print(f"  [OK] EXP-022: 480 evaluaciones verificadas. Oráculo F1={orac_f1:.4f}, colapso EBIC/StARS confirmado.")
+
+def test_exp023():
+    csv_path = RAIZ / "results" / "simulacion" / "EXP-023_sensibilidad_estabilidad.csv"
+    assert csv_path.exists(), f"No se encuentra {csv_path}"
+    df = pd.read_csv(csv_path)
+    assert len(df) == 1920, f"EXP-023 debe tener 1920 filas, tiene {len(df)}"
+    
+    b025 = df[df["parametro"] == "beta_0.025"]
+    assert (b025["vacia"] == 1).all(), "StARS beta=0.025 no colapsó al 100%"
+    print("  [OK] EXP-023: 1,920 combinaciones de sensibilidad factorial verificadas.")
+
+def test_exp024():
+    csv_path = RAIZ / "results" / "simulacion" / "EXP-024_resultados_replicacion.csv"
+    assert csv_path.exists(), f"No se encuentra {csv_path}"
+    df = pd.read_csv(csv_path)
+    assert len(df) == 4800, f"EXP-024 debe tener 4800 filas, tiene {len(df)}"
+    
+    n15_ebic50 = df[(df["n"] == 15) & (df["metodo"] == "EBIC_g050")]
+    tasa_colapso_n15 = n15_ebic50["red_vacia"].mean()
+    assert tasa_colapso_n15 >= 0.80, f"Tasa colapso EBIC 0.50 ({tasa_colapso_n15}) menor a 0.80"
+    
+    stars_colapso = df[df["metodo"] == "StARS_b005"]["red_vacia"].mean()
+    assert stars_colapso > 0.90, f"Tasa colapso StARS ({stars_colapso}) menor a 0.90"
+    
+    orac_f1 = df[df["metodo"] == "Oraculo_F1max"]["F1"].mean()
+    assert orac_f1 > 0.45, f"Oráculo F1 ({orac_f1}) menor a 0.45"
+    print(f"  [OK] EXP-024: 4,800 evaluaciones (N=600) verificadas. Colapso EBIC={tasa_colapso_n15:.2%}, Oráculo F1={orac_f1:.4f}.")
 
 if __name__ == "__main__":
     print("Ejecutando verificaciones científicas y de reproducibilidad...")
@@ -146,6 +203,9 @@ if __name__ == "__main__":
         test_exp019()
         test_exp020()
         test_exp021()
+        test_exp022()
+        test_exp023()
+        test_exp024()
         test_registro_hashes()
         print("\nTodas las pruebas de reproducibilidad pasaron exitosamente.")
         sys.exit(0)
