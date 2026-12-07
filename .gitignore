@@ -12,6 +12,16 @@ datos/
 historical/
 historical/sesiones_R/
 
+# ---- Lean 4 / Mathlib (solo fuentes, toolchain y manifiesto se versionan) ----
+formalizacion_lean/.lake/
+.lake/
+
+# ---- Renv local cache / library ----
+renv/library/
+renv/local/
+renv/staging/
+*.bak*
+
 # ---- Rutas y credenciales ----
 .env
 .env.*

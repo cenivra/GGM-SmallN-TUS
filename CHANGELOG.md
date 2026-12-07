@@ -3,6 +3,28 @@
 Convención: fecha ISO (AAAA-MM-DD), tipos Added / Changed / Fixed / Removed / Deprecated, y una
 sección **Unreleased**. El changelog es curado: no se vuelca el historial de git.
 
+## 2026-12-07 — Publicación integral de código, EXP-026, Lean 4.28.0 + Mathlib y CI
+
+### Added
+- `code/`: código fuente completo de GGM SMALL (`code/R/GGM_SMALL_n_PSICOMETRICO.R`, `code/R/estimador_ggm_small.R`, módulos de diagnóstico EBIC, rama modular `code/R/_oct/`, y registrador en Python `code/python/registrar_experimentos.py`).
+- `formalizacion_lean/`: proyecto Lake reproducible en Lean 4.28.0 (`lean-toolchain`, `lakefile.lean`, `lake-manifest.json` fijando `mathlib4` `v4.28.0`) con los 6 módulos formales en `GGMSmall/`.
+- `experimentos/EXP-026/` y `results/simulacion/EXP-026_*.csv`: protocolo, scripts e informes de `EXP-026` (`153,000` filas en Stage 1 y `30,240` filas en `h4`) y evaluación sobre `psych::bfi`.
+- `results/evaluacion_empirica_agregada/`: métricas agregadas no identificables (`03_utt_estimabilidad.csv`, `04_utt_agregados.csv`, `05_utt_estabilidad_resumen.csv`, `07_utt_incidencias.csv`).
+- `tests/R/run_verification_tests.R` (18 pruebas) y `tests/python/tests_infraestructura_registrador_v2.py` (76 pruebas).
+- `verificacion/` y `literature/`: dictámenes de auditoría, fichas técnicas y bibliografía sin PDFs con copyright.
+- `.github/workflows/ci.yml`: integración continua pública para privacidad/SHA-256, Python, R y Lean 4.28.0 + Mathlib.
+
+### Changed
+- `README.md`, `code/README.md`, `docs/requisitos_entorno.md`, `tests/README.md`, `results/README.md`, `experimentos/README.md`, `CITATION.cff` (v0.2.0): actualizados para reflejar la publicación completa del código y las pruebas.
+- `docs/PLAN_DE_PUBLICACIONES.md`: reemplazada la asignación previa (*Psychometrika*) por la estrategia editorial independiente de GGM SMALL (*Behavior Research Methods* como opción principal, *Multivariate Behavioral Research* como segunda opción, *JSCS* como respaldo), manteniendo el manuscrito retenido localmente durante revisión doble ciego (`manuscript/README.md`).
+
+### Fixed
+- Sanitizadas rutas locales de Windows en scripts R y Python para asegurar resolución relativa al repositorio.
+- Ajustadas referencias de rutas en `tests/R/run_verification_tests.R` y `tests/python/tests_infraestructura_registrador_v2.py`.
+
+### Removed
+- Afirmaciones obsoletas sobre reserva del motor de estimación y ausencia de código fuente.
+
 ## 2026-10-25 — Incorporación de la serie experimental EXP-018 a EXP-021
 
 ### Added

@@ -1,0 +1,5 @@
+# Limitaciones y Propiedades No Demostradas
+
+1. **Sin `Mathlib` en esta primera fase:** Se instaló Lean 4.28.0 (`leanprover/lean4:v4.28.0`) y Lake 5.0.0 localmente, compilando teoremas puros en Lean 4 sin dependencias externas. Propiedades de álgebra lineal general ($p \times p$ arbitrario, valores propios continuos sobre $\mathbb{R}$) y análisis real quedan fuera del alcance sin un proyecto `Mathlib`.
+2. **Garantías asintóticas de StARS / Stability Selection / EBIC:** No se demuestran garantías estadísticas de consistencia en selección de modelos, ya que en régimen $n = 10, 15$ con $p \gg n$ los supuestos asintóticos clásicos ($n \to \infty$, irrepresentabilidad) no se satisfacen de forma general.
+3. **Equivalencia de código R externo:** Lean 4 verifica propiedades matemáticas abstractas; la correspondencia con R (`glasso`, `qgraph`, `MASS`) se verificó computacionalmente mediante 16 pruebas independientes (`resultados_pruebas.csv`), no mediante extracción formal de código C/Fortran/R.

@@ -1,0 +1,10 @@
+Especificacion_matematica,Funcion_Lean,Funcion_R_Python,Prueba_computacional,Estado
+Grafo simple no dirigido (simetría y diagonal nula),GrafosYMatrices.SimpleGraphFin,A_true / adj_s (diag=FALSE),"T06_METRICS_EMPTY, T07_METRICS_PERF",Verificado formalmente
+Positividad definida 2x2 e inversa covarianza,GrafosYMatrices.isPosDef2x2,generar_precision_gma / generar_datos,"T01_PD_CHAIN, T02_INV_PREC, T_REF_*",Verificado parcialmente
+Métricas TP/FP/FN/TN/F1 y casos límite,MetricasRecuperacion.ConfusionCounts / f1Num / f1Den,evaluar_red (EXP-024 / EXP-025),"T06_METRICS_EMPTY, T07_METRICS_PERF",Verificado formalmente
+Condición denominador AICc (inválido si p >= n),CriteriosYEstabilidad.aicc_invalid_when_p_ge_n,EXP-025 denom_aicc <- n_val - k_total - 1,T08_AICC_DENOM,Verificado formalmente
+Monotonía penalización EBIC en gamma,CriteriosYEstabilidad.ebic_penalty_monotone,EXP-024 / EXP-025 ebic_vals,Verificado en código,Verificado formalmente
+Cota inestabilidad StARS 4*c*(B-c) <= B^2,CriteriosYEstabilidad.stars_instability_bound,EXP-024 StARS submuestreo,Verificado formalmente en Lean,Verificado formalmente
+Ordenación ascendente de glassopath(rholist) y reversión,No formalizado (librería C/Fortran externa),"EXP-024 / EXP-025 path_wi <- gp$wi[,,nlambda:1]","T04_RHOLIST_SORT, T05_PATH_REVERSAL",Verificado computacionalmente
+Inicialización aic_vals en EXP-025,No aplica,EXP-025 línea 249 (aic_vals <- numeric(nlambda)),Auditoría estática EXP-025,Incorrecto (riesgo si det_K <= 0)
+Separación Oráculo vs selección operativa,No aplica,Oraculo_F1max vs EBIC/BIC/AICc,Auditoría EXP-020..EXP-025,Verificado computacionalmente

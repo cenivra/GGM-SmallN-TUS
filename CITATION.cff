@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-message: "Si usas este código o estos materiales, cita el artículo o el repositorio."
-title: "GGM Small-n: estimación y decisión en redes gaussianas gráficas con muestras pequeñas"
+message: "Si usas este código, las formalizaciones Lean o estos materiales, cita el repositorio."
+title: "GGM Small-n: estimación, estabilidad y límites de identificabilidad en redes gaussianas gráficas con muestras pequeñas"
 abstract: >-
-  Marco metodológico para estimar redes gaussianas gráficas cuando el cociente entre
-  observaciones y variables es desfavorable, con el trastorno por consumo de sustancias como
-  banco de pruebas. El repositorio contiene el motor de estimación, el diseño de simulación
-  congelado, la calibración por régimen, los resultados agregados y la verificación
-  bibliográfica. No contiene datos de pacientes.
+  Repositorio público reproducible de GGM SMALL para estudiar la estimación penalizada
+  de Modelos Gráficos Gaussianos (GGM) bajo regímenes small-n / high-p. Incluye el código
+  fuente completo en R, el estimador con manejo tipado de fallos, el registrador criptográfico
+  en Python, los experimentos de simulación EXP-015 a EXP-026, resultados empíricos agregados
+  no identificables, las suites de verificación en R y Python, y la formalización en Lean 4.28.0
+  con Mathlib. No contiene datos clínicos individuales.
 type: software
 authors:
   - family-names: "Gutiérrez Castro"
@@ -14,11 +15,13 @@ authors:
     affiliation: "Comunidad Terapéutica Under The Tree, Ajijic, Jalisco, México"
     orcid: "https://orcid.org/0009-0005-5207-9448"
 license: MIT
-version: "0.1.0"
-date-released: "2026-09-27"
+version: "0.2.0"
+date-released: "2026-12-07"
 keywords:
   - redes gaussianas gráficas
   - psicometría de redes
   - muestras pequeñas
-  - trastorno por consumo de sustancias
-  - recuperación estructural
+  - identificabilidad
+  - estabilidad estructural
+  - lean4
+repository-code: "https://github.com/cenivra/GGM-SmallN-TUS"

@@ -1,17 +1,36 @@
 # Requisitos del entorno
 
-## Para correr los análisis (cuando el código se publique)
+## R (análisis, estimación y suite de verificación)
 
-- **R** 4.x con los paquetes de estimación de redes (`qgraph`, `glasso`, `huge`, `BDgraph`,
-  `bootnet`) y `parallel` para el remuestreo.
-- **Python** 3.x para el registrador de experimentos y los manifiestos (sólo biblioteca estándar).
-- Un compilador de C++ para los paquetes que lo requieren (en Windows, `Rtools`).
+Versión verificada: **R 4.6.1** (`renv.lock` disponible en la raíz del repositorio cuando aplica).
 
-## Notas de entorno que ya costaron tiempo
+Paquetes principales utilizados por el motor y los experimentos:
+- `glasso` (1.11)
+- `qgraph` (1.9.8)
+- `huge` (1.6)
+- `BDgraph` (2.74)
+- `BGGM` (2.1.6)
+- `bootnet` (1.8)
+- `Matrix` (1.7-5), `igraph` (2.3.2), `psych` (2.6.5), `MASS` (7.3-65), `mvtnorm` (1.4-1), `corpcor` (1.6.10), `jsonlite` (2.0.0), `data.table` (1.18.4), `testthat` (3.3.2), `renv` (1.3.1).
 
-- La ruta del compilador se fija **por variable de entorno propia**, no en el `PATH` del sistema:
-  añadirla al `PATH` rompe la carga de R.
-- El remuestreo en paralelo necesita que los procesos hijos reciban las funciones y los objetos del
-  entorno; sin eso, el fallo aparece como «objeto no encontrado» y se confunde con un error del
-  motor. El camino en serie sirve para distinguir uno de otro.
-- Un `RData` de sesión no es un respaldo del script: se conserva como evidencia, no como fuente.
+## Python (registrador de experimentos y verificación)
+
+- **Python 3.11+** (verificado en Python 3.13.18).
+- Biblioteca estándar para `code/python/registrar_experimentos.py` y `tests/generar_manifiesto.py`.
+- `pandas` para `tests/verificar_experimentos.py`.
+
+## Lean 4 y Mathlib (`formalizacion_lean/`)
+
+- **Toolchain exacto:** `leanprover/lean4:v4.28.0` (Lake 5.0.0).
+- **Dependencia externa:** `mathlib4` fijada en `formalizacion_lean/lake-manifest.json` (no se incluye `.lake/` ni el repositorio completo de Mathlib).
+- Compilación reproducible:
+  ```bash
+  cd formalizacion_lean
+  lake exe cache get
+  lake build
+  ```
+
+## Notas operativas
+
+- Todos los scripts públicos resuelven sus rutas de forma relativa a la raíz del repositorio.
+- Un archivo `.RData` de sesión no es respaldo del código ni se versiona en el repositorio.
