@@ -1,6 +1,6 @@
 -- Formalización complementaria en Lean 4.28.0: Identificabilidad y dominancia diagonal 2x2
 -- Proyecto: GGM Small-N TUS (GGM SMALL)
--- Sin sorry, sin admit, sin axiomas adicionales (núcleo Lean 4.28.0 puro).
+-- Sin pruebas incompletas ni axiomas adicionales declarados (núcleo Lean 4.28.0 puro).
 
 def isIdentifiable (n p : Nat) : Prop :=
   p + 1 < n

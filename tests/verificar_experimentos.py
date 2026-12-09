@@ -17,11 +17,11 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 
 def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        while chunk := f.read(8192):
-            h.update(chunk)
-    return h.hexdigest()
+    # Normaliza a CRLF canonico de origen antes de calcular SHA-256 para que
+    # la verificacion sea identica en Windows (w/crlf) y Linux CI (eol=lf en .gitattributes).
+    raw = p.read_bytes()
+    canonical_crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hashlib.sha256(canonical_crlf).hexdigest()
 
 def test_exp018():
     csv_path = RAIZ / "results" / "simulacion" / "EXP-018_resultados_ppi.csv"
