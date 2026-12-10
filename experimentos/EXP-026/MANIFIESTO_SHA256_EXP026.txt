@@ -1,0 +1,26 @@
+# MANIFIESTO SHA-256 — EXP-026 (UHD-001)
+# Generado: 2026-11-25T21:28:33-0600
+# R: R version 4.6.1 (2026-06-24 ucrt)
+# glasso: 1.11
+# data.table: 1.18.4
+#
+# Regla: este manifiesto NO certifica reproducibilidad por si mismo;
+# certifica que estos bytes existian en esta fecha. Un archivo ausente
+# se registra como AUSENTE, no se omite en silencio.
+
+0ac8208b88fb0fd87042eca5b4baeae8986c72885e0aa17b70fab35f5af69d8b         14131  01_protocolo_EXP026_UHD001.md
+acf9343b874e5367ed10c984f021c885bb73863d13736e1e00471c54ad996be3         24860  02_script_EXP026_UHD001.R
+9d244d14428ee22d1e298691f4347c2bdde2fe7d653c501ead804983c7a4b00b          2751  03_run_EXP026_stage1.R
+3fde280e963df75abacbd36e2523216a4741ae6c46ab3c78b8de60e75c9ae9d1          4498  04_analisis_EXP026.R
+43ab24816befca28227c0b8b6b061463a32d551eda68f61d4dcb492aa373d8c6          2493  05_run_EXP026_focal.R
+f44518d2d735149eb202741ee80f38397097e01a0343508eae2d218c7149d3f1          2390  05b_run_EXP026_H4.R
+e7f0bf56372b8f792bdf3e1d6c6370ddfab98fd76b47c327425e57d8944566bd          2791  05c_analisis_H4.R
+d1c75f143f3c27c34c010a6e8bc3bb234b3bc3d328a5a4568a2e78fe59375334          4417  09_qc_final_EXP026.R
+5d0f21e833f440106290a4fd18cff175c9d940ec2dff44a83788f166e85fd34a          6288  06_figuras_EXP026.R
+fc0e9a030fe9b8433b29a3517da61f44836107fee73def26902d4116ee662739          2915  07_empirico_EXP026.R
+e032bb887c69826620361198bed21d7559ca40b336237a3a544a2d2f3f5ca97f      27241546  02_resultados_EXP026_stage1.csv
+c787bee341aa76590615b7de43f2347b5f14049c311d3fdfa57acef859960f91         10675  03_resumen_EXP026_por_condicion.csv
+36dd6522d5b32372a01a81db0edd99d6d94b5ef95df0256d2e41daefbc863377       7147042  02_resultados_EXP026_h4.csv
+23a64ec057a18e408f02adbc2db593d3f7dacbfc970e536cb528009a78d66c47         58427  05_empirico_EXP026.csv
+dd5ae57fd2e8b078c830064c4b4bc3f6701d6762b457deeff0715d7b4475988e          6770  07_informe_EXP026.md
+13e531c78ad6e8d34a21560a52e35fe44c22cdcebbbe3f11704860a48cf5a81c          4180  INDEX.md

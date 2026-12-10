@@ -1,0 +1,10 @@
+Componente,Tipo_verificacion,Alcance,Estado
+EXP-018,Recalculo de resultados,300 filas verificadas en 03_resultados_simulacion.csv,Completado
+EXP-019,Recalculo de resultados,360 + 300 filas verificadas sin NA/Inf,Completado
+EXP-020_021,Recalculo de resultados,240 + 60 + 150 filas verificadas + 11_auditoria SHA-256,Completado
+EXP-022,Recalculo de resultados,480 filas verificadas,Completado
+EXP-023,Recalculo de resultados,"1,920 filas verificadas",Completado
+EXP-024,Recalculo de resultados + Prueba unitaria,"4,800 filas recalculadas; prueba penalize.diagonal (60 comp.)",Completado (diferencia detectada)
+EXP-025,Reproduccion parcial + Recalculo de resultados,"64,000+480+80 filas recalculadas; 240 datasets reproducidos (5A)",Completado
+Propiedades_formales,Verificacion formal,14 teoremas en Lean 4.28.0 (#print axioms: 0 sorryAx),Completado
+Suite_R_controlada,Prueba unitaria,16/16 pruebas PASS (8 topologías + glassopath + métricas),Completado

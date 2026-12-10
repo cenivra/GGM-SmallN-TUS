@@ -1,95 +1,59 @@
 # GGM Small-n — Redes psicométricas en muestras pequeñas
 
-![Estado: investigación en proceso](https://img.shields.io/badge/estado-investigaci%C3%B3n%20en%20proceso-orange)
-![Datos: no incluidos](https://img.shields.io/badge/datos-no%20incluidos-lightgrey)
+![Estado: reproducible](https://img.shields.io/badge/estado-reproducible-brightgreen)
+![Lean 4.28.0](https://img.shields.io/badge/Lean-4.28.0%20%2B%20Mathlib-blue)
+![Datos clínicos: no incluidos](https://img.shields.io/badge/datos%20cl%C3%ADnicos-no%20incluidos-lightgrey)
 
-Material de investigación para estimar y **decidir** en redes gaussianas gráficas cuando el
-cociente entre observaciones y variables es desfavorable, con el trastorno por consumo de
-sustancias (TUS) como banco de pruebas clínico.
+Repositorio público y reproducible de **GGM SMALL**, proyecto metodológico sobre estimación penalizada, colapso de selección de modelos y estabilidad estructural en Modelos Gráficos Gaussianos (GGM) cuando el cociente entre observaciones y variables es desfavorable ($n \ll p$ o $n$ ultra-pequeño).
 
-> Investigación en proceso. Este repositorio publica la especificación de los datos, la
-> documentación metodológica, el registro de experimentos, los resultados abiertos de simulación
-> sintética y las huellas de integridad. **No** incluye el motor de estimación completo, el
-> manuscrito ni datos de personas.
+## Qué problema aborda
 
-## Qué contiene
+En psicometría de redes y psicología clínica suelen estimarse redes gaussianas con muestras pequeñas frente a la dimensión del instrumento. Este proyecto demuestra formal y empíricamente que:
 
-- **`data_spec/`** — qué instrumentos y variables existen, con los recuentos confirmados contra la
-  base pseudonimizada.
-- **`docs/`** — metodología (diseño de simulación y calibración, esta última sin sus valores),
-  gobernanza del registro, integridad, decisiones metodológicas y plan de publicaciones.
-- **`code/`** — las **características** del motor: qué recibe, qué devuelve, qué familias
-  implementa y qué se reserva hasta la publicación. El código de producción se incorpora tras la
-  publicación del artículo.
-- **`experimentos/`** — el diario de laboratorio (`entradas/`) y el registro tabular (`registro.csv`)
-  de las corridas cerradas (EXP-015, EXP-017, EXP-018, EXP-019, EXP-020, EXP-021): qué se corrió, cuándo, con qué
-  entradas y su estado.
-- **`manifests/`** — huellas criptográficas SHA-256 de todo el árbol publicado.
-- **`results/`** — tablas cuantitativas derivadas sin identificadores personales:
-  - `results/simulacion/`: resultados brutos de simulación sintética de EXP-018 (MPM bayesiano),
-    EXP-019 (calibración EBIC), EXP-020 (camino continuo y AUC ROC) y EXP-021 (calibración de gamma y diagnóstico).
-- **`tests/`** — el generador de manifiestos, el verificador de hashes y la suite de pruebas
-  de reproducibilidad científica (`verificar_experimentos.py`).
+1. Cuando $n - p - 1 < 0$, el modelo gaussiano saturado no es identificable y la verosimilitud perfilada es no acotada inferiormente.
+2. Incluso con grados de libertad nominales positivos ($n - p - 1 > 0$), matrices de correlación empíricas pueden ser deficientes de rango.
+3. Los criterios de selección estándar (EBIC, AICc, AIC, BIC) se bifurcan entre colapso a grafos vacíos o redes densas inestables.
+4. Condicional a la inclusión de una arista, la consistencia de signo es marcadamente más estable que la inclusión misma (*disociación inclusión–signo*).
 
-## Estructura
+## Qué contiene el repositorio
 
-```
-code/            características del motor (el código de producción, tras la publicación)
-data_spec/       codebook y convenciones: instrumentos, variables, llaves, valores ausentes
-docs/            metodología, gobernanza, integridad, decisiones, plan de publicaciones
-  metodologia/     diseño de simulación y calibración (estructura, sin valores)
-experimentos/    diario de laboratorio (entradas/) y registro tabular de corridas (registro.csv)
-manifests/       huellas SHA-256 de lo publicado
-results/         tablas derivadas abiertas sin datos personales (results/simulacion/)
-tests/           generar_manifiesto.py · check_hashes.sh · verificar_experimentos.py
-```
+- **`code/`** — Código fuente completo de **GGM SMALL**:
+  - `code/R/GGM_SMALL_n_PSICOMETRICO.R` (motor principal `V3.1`), `code/R/estimador_ggm_small.R` (estimador consolidado con contrato de fallo tipado), módulos de diagnóstico de EBIC y rama modular `code/R/_oct/`.
+  - `code/python/registrar_experimentos.py` e `inspeccionar_resultados.py` (registrador criptográfico SHA-256).
+- **`formalizacion_lean/`** — Proyecto Lake reproducible en **Lean 4.28.0** con dependencia **Mathlib** fijada por commit en `lake-manifest.json` y los 6 módulos formales en `GGMSmall/`.
+- **`experimentos/`** — Protocolos, scripts, entradas de laboratorio y registro maestro (`registro.csv`) de `EXP-015` a `EXP-026`.
+- **`results/`** — Resultados sintéticos abiertos (`results/simulacion/`, incluyendo `EXP-018` a `EXP-026`) y resultados empíricos agregados no identificables (`results/evaluacion_empirica_agregada/`).
+- **`tests/`** — Suites de verificación en R (`tests/R/run_verification_tests.R`, 18 pruebas), Python (`tests/python/tests_infraestructura_registrador_v2.py`, 76 pruebas; `tests/verificar_experimentos.py`) e integridad SHA-256 (`tests/generar_manifiesto.py`, `tests/check_hashes.sh`).
+- **`verificacion/`** — Dictamen final, auditorías de código y tablas de trazabilidad/reproducibilidad.
+- **`literature/`** — Guías de lectura, matriz bibliográfica `.bib`/`.csv` y fichas técnicas de paquetes (sin PDFs con derechos de autor).
+- **`docs/` y `data_spec/`** — Especificación de variables, notas de privacidad, requisitos del entorno y plan de publicaciones.
+- **`manuscript/`** — Estado editorial (retenido localmente durante revisión doble ciego; ver `manuscript/README.md`).
 
-## Qué se mide, y qué se puede concluir
+## Qué datos NO se distribuyen
 
-- El proyecto estudia **cuándo el procedimiento estándar falla** al estimar una red con pocas
-  observaciones, y cómo decidir en consecuencia. Un resultado que aquí importa es la **tasa de
-  redes vacías**: un método que devuelve una red vacía no falla en silencio, falla de forma
-  medible.
-- Con datos clínicos reales **no se puede hablar de recuperación estructural**: no existe grafo
-  verdadero. Eso se sostiene con simulación, y así se declara en cada tabla.
-- Las dos fases son **muestras distintas con propósitos distintos**: la de simulación prueba
-  propiedades del motor; las clínicas describen una población. Las cifras de una no son las de la
-  otra y no se suman.
+Por protección de privacidad de participantes, **no se incluyen bases clínicas individuales**, ni archivos `.sqlite`, `.db`, `.RData`, `.rds` o `.xlsx` con registros de personas. Las evaluaciones clínicas se reportan únicamente como métricas agregadas sin identificadores en `results/evaluacion_empirica_agregada/`.
 
-## Cómo se reproduce
+## Instalación y ejecución rápida
 
-1. El código de producción se incorpora cuando el artículo esté publicado; mientras tanto, este
-   repositorio permite auditar **qué** se hizo, **cuándo** y con qué estado, sosteniendo la
-   trazabilidad.
-2. Los datos clínicos viven fuera del repositorio. Ver `docs/NOTA_sobre_los_datos.md`.
-3. Los resultados de simulación sintética pueden verificarse directamente con la suite automatizada:
-
+### 1. Pruebas en R (requiere R 4.x y `glasso`, `Matrix`, `MASS`)
 ```bash
+Rscript tests/R/run_verification_tests.R
+```
+
+### 2. Pruebas en Python y verificación de integridad
+```bash
+python tests/python/tests_infraestructura_registrador_v2.py
 python tests/verificar_experimentos.py
-```
-
-4. La integridad criptográfica de todos los archivos del repositorio se audita con:
-
-```bash
 bash tests/check_hashes.sh
 ```
 
-Para regenerar el manifiesto después de una modificación controlada:
-
+### 3. Formalización Lean 4.28.0 + Mathlib
 ```bash
-python tests/generar_manifiesto.py
+cd formalizacion_lean
+lake exe cache get
+lake build
 ```
 
-## Datos no incluidos
+## Cómo citar
 
-Ningún dato de personas, ni pseudonimizado. La base clínica vive fuera del repositorio y su acceso se
-solicita al comité de ética del proyecto. Los conteos por instrumento están en
-`data_spec/codebook.md`; las condiciones de acceso, en `docs/NOTA_sobre_los_datos.md`.
-
-## Cita
-
-Ver `CITATION.cff`.
-
-## Licencia
-
-MIT para el material de este repositorio (ver `LICENSE`).
+Ver `CITATION.cff` para los metadatos de cita en formato CFF (v0.2.0, licencia MIT).

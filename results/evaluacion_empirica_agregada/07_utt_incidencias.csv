@@ -1,0 +1,11 @@
+id,hoja,clase,n_completo,p_analisis,rank_S,cond_S,df_ident,pct_faltantes,medidas_repetidas,reps_con_col_const_n10,reps_con_col_const_n15,fallos_estimador,nota
+ADIC_DatosAnon,Datos_anonimos,B,77,65,59,907,11,0,FALSE,18,1,0,Unica unidad independiente con df_ident > 0 en muestra completa
+DTS_DERS,DERS,A,78,29,24,370.3,48,0,TRUE,12,1,0,Medidas repetidas (78 filas / 30 participantes); no independiente
+ERAS,ERAS,A,21,49,NA,NA,-29,4.2,FALSE,180,116,0,"2 cols varianza cero removidas en muestra completa (P33_Apoyo_Otros, P37_Problemas_Salud)"
+ESER,Hoja1,A,14,43,13,60.6,-30,21.4,FALSE,0,0,0,n=14 <= 15; solo submuestra n=10
+RASDS,Hoja1,A,19,38,18,308.4,-20,0,FALSE,12,0,0,n_completo < p+1 (df_ident < 0)
+RPI_CERQ,CERQ,A,19,45,18,158.1,-27,25.7,FALSE,11,0,0,n_completo < p+1 (df_ident < 0)
+RPI_Cope28,Cope 28,A,19,42,18,81.2,-24,21.4,FALSE,1,0,0,n_completo < p+1 (df_ident < 0)
+RPI_SCSR,SCSR,A,25,50,24,64.9,-26,16,FALSE,60,3,0,n_completo < p+1 (df_ident < 0)
+RPI_xls_RPI,RPI,B,21,23,20,26697,-3,22.6,FALSE,0,0,0,n_completo < p+1 (df_ident < 0)
+TOL_DERSPre,DERS_Pre,B,29,29,24,6063.5,-1,0,FALSE,6,0,0,n_completo < p+1 (df_ident < 0)
